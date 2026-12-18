@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { background-color: #111111; color: white; text-align: center; padding-top: 50px; }
+  button { background-color: #f49f36; font-size: 20px; padding: 15px; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+  <h1>স্বাগতম ডেভেলপার!</h1>
+  <p>নিচের বাটনে ক্লিক করে ম্যাজিক দেখো</p>
+  <button onclick="alert('অভিনন্দন! তোমার কোড কাজ করছে!')">Click Me</button>
+
+</body>
+</html>
+
+
+
+
+
+
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #090915;
+    color: white;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: 0.4s;
+  }
+  .card {
+    padding: 30px 20px;
+    border: 2px solid #00ffcc;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #00ffcc;
+    width: 80%;
+    max-width: 350px;
+  }
+  h1 {
+    color: #00ffcc;
+    text-shadow: 0 0 12px #00ffcc;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  p {
+    color: #cccccc;
+    font-size: 16px;
+  }
+  button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    background: #f8d012;
+    color: white;
+    box-shadow: 0 0 15px #ff007f;
+    cursor: pointer;
+  }
+  button:active {
+    transform: scale(0.95);
+  }
+</style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Welcome Ador Developer! 🚀</h1>
+    <p id="status">Status: Beginner Game Creator</p>
+    <p>Power Level: <span id="power">1</span></p>
+    <button onclick="levelUp()">Level Up ⚡</button>
+  </div>
+
+  <script>
+    let power = 1;
+    const colors = ['#00ffcc', '#ff007f', '#ffcc00', '#00aaff', '#b84dff'];
+
+    function levelUp() {
+      power++;
+      document.getElementById('power').innerText = power;
+      
+      // রঙ পরিবর্তন করার ম্যাজিক
+      let randomColor = colors[Math.floor(Math.random() * colors.length)];
+      document.getElementById('card').style.borderColor = randomColor;
+      document.getElementById('card').style.boxShadow = '0 0 25px ' + randomColor;
+      document.querySelector('h1').style.color = randomColor;
+      document.querySelector('h1').style.textShadow = '0 0 12px ' + randomColor;
+
+      if (power >= 10) {
+        document.getElementById('status').innerText = "Status: Pro Indie Developer! 🏆";
+      }
+    }
+  </script>
+
+</body>
+</html>
